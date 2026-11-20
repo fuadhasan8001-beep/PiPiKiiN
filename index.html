@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#12392d"><title>Pancasila Mountain Adventure</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="game"><div id="scene"></div><div class="vignette"></div>
+    <section id="menu" class="screen">
+      <div class="brand"><span class="brand-mark">✦</span> PETUALANGAN EDUKASI INDONESIA</div>
+      <div class="hero-copy"><p class="eyebrow">SEBUAH PERJALANAN PENUH MAKNA</p><h1>PANCASILA<br><em>MOUNTAIN</em><br>ADVENTURE</h1><p class="hero-desc">Jelajahi alam, kumpulkan potongan peta, dan buktikan pengetahuanmu tentang perjalanan bangsa.</p>
+        <div class="menu-actions"><button id="playBtn" class="btn primary">MULAI PETUALANGAN <span>→</span></button><button id="helpBtn" class="btn ghost">PETUNJUK</button><button id="aboutBtn" class="btn ghost">TENTANG</button></div>
+      </div>
+      <div class="menu-foot"><span>✦ 5 POS PETUALANGAN</span><span>✦ 20 TANTANGAN PPKN</span><span>✦ SATU PUNCAK MENANTIMU</span></div>
+    </section>
+    <section id="hud" class="hidden">
+      <header class="topbar"><div class="hud-brand"><span>✦</span> PANCASILA <b>ADVENTURE</b></div><div class="hud-stats"><div class="stat"><small>NILAI</small><strong id="score">0</strong></div><div class="stat"><small>SOAL</small><strong id="answered">0<span> / 20</span></strong></div><button id="mapToggle" class="icon-btn" title="Lihat peta perjalanan">▤</button><button id="audioToggle" class="icon-btn" title="Suara dan volume">♫</button></div></header>
+      <aside class="journey-card"><div class="card-label">PETA PERJALANAN</div><canvas id="miniMap" width="520" height="360" aria-label="Peta seluruh perjalanan; wilayah terbuka setelah pos diselesaikan"></canvas><div class="map-count"><span class="map-icon">▧</span><strong id="mapCount">0</strong><span>/ 5 PETA</span></div><div class="progress-track"><i id="progress"></i></div><div id="stageName" class="stage-name">POS 1 · HUTAN RIMBA</div><p id="areaHint">Ikuti jalan setapak menuju pohon besar.</p></aside>
+      <div id="toast" class="toast"></div>
+      <div id="prompt" class="interaction hidden"><span class="key">E</span><div><b id="promptTitle">ADA PETUNJUK DI SEKITAR SINI!</b><small>TEKAN E UNTUK MENCARI PETA</small></div></div>
+      <div class="controls"><span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> BERGERAK</span><span><kbd>SHIFT</kbd> LARI</span><span><kbd>SPACE</kbd> LOMPAT</span><span><kbd>MOUSE</kbd> KAMERA</span><span><kbd>E</kbd> INTERAKSI</span></div>
+      <button id="touchInteract" class="touch-interact hidden">CARI PETUNJUK <span>E</span></button>
+    </section>
+    <div id="audioPanel" class="audio-panel hidden"><b>PENGATURAN SUARA</b><label for="volume">VOLUME <span id="volumeValue">55%</span></label><input id="volume" type="range" min="0" max="100" value="55"><button id="muteBtn" class="btn ghost">MATIKAN SUARA</button></div>
+    <section id="modal" class="overlay hidden"><div class="dialog"><button class="close" id="closeModal">×</button><div id="modalContent"></div></div></section>
+    <section id="win" class="overlay hidden"><div class="dialog victory"><div class="win-icon">⚑</div><p class="eyebrow">PENDAKIAN SELESAI</p><h2>PETUALANGAN SELESAI!</h2><p class="win-sub">SELAMAT! KAMU BERHASIL MENAKLUKKAN PUNCAK PENGETAHUAN!</p><p id="winNotification" class="win-notification">SELURUH PERTANYAAN TELAH DISELESAIKAN!</p><div class="result-grid"><div><small>TOTAL PERTANYAAN</small><b>20</b></div><div><small>JAWABAN BENAR</small><b id="winCorrect">0</b></div><div><small>JAWABAN SALAH</small><b id="winWrong">0</b></div><div><small>TIDAK TERJAWAB</small><b id="winTimeout">0</b></div><div><small>PETA DITEMUKAN</small><b id="winMaps">5 / 5</b></div><div class="result-score"><small>NILAI AKHIR</small><b id="winScore">0</b><small>/ 100</small></div></div><div id="grade" class="grade">TETAP SEMANGAT BELAJAR!</div><div class="win-actions"><button id="againBtn" class="btn primary">MAIN LAGI <span>↻</span></button><button id="menuBtn" class="btn ghost">KEMBALI KE MENU UTAMA</button></div></div></section>
+    <section id="stuckOverlay" class="overlay hidden" role="alertdialog" aria-labelledby="stuckTitle" aria-describedby="stuckDescription"><div class="dialog stuck-dialog"><p class="eyebrow">PENGAMAN PERJALANAN</p><h2 id="stuckTitle">KAMU TERJEBAK?</h2><p id="stuckDescription">Sepertinya kamu tersangkut. Kembali ke lokasi aman?</p><button id="returnSafeBtn" class="btn primary">KEMBALI KE POSISI AMAN</button><small>Tekan R untuk kembali</small></div></section>
+  </main>
+  <script type="module" src="script.js"></script>
+</body></html>
